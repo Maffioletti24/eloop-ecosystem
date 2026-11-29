@@ -21,6 +21,7 @@ import { AlertCircle, Flame } from "lucide-react";
 import type { AppRole } from "@/lib/require-role";
 
 export const Route = createFileRoute("/dashboard")({
+  ssr: false,
   beforeLoad: requireAuth,
   head: () => ({
     meta: [{ title: "Dashboard ELP — Eloop Token" }],

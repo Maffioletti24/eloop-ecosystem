@@ -14,6 +14,7 @@ import { toast } from "sonner";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export const Route = createFileRoute("/validador")({
+  ssr: false,
   beforeLoad: requireAuth,
   head: () => ({ meta: [{ title: "Painel do Validador — Eloop Token" }] }),
   component: ValidadorPage,

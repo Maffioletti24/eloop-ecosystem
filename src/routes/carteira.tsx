@@ -8,6 +8,7 @@ import { formatELP, formatKg } from "@/lib/elp";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export const Route = createFileRoute("/carteira")({
+  ssr: false,
   beforeLoad: () => requireRole(WALLET_ROLES),
   head: () => ({ meta: [{ title: "Carteira ELP — Eloop Token" }] }),
   component: CarteiraPage,

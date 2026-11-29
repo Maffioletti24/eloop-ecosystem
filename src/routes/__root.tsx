@@ -6,6 +6,7 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { Toaster } from "@/components/ui/sonner";
@@ -35,12 +36,12 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
-  const message =
-    (error && (error.message || String(error))) || "Erro desconhecido";
-  const stack = error?.stack;
+  const normalized = error instanceof Error ? error : new Error(String(error));
+  const message = normalized.message || "Erro desconhecido";
+  const stack = normalized.stack;
 
   return (
     <div

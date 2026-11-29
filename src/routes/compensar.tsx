@@ -13,6 +13,7 @@ import { formatELP } from "@/lib/elp";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/compensar")({
+  ssr: false,
   beforeLoad: () => requireRole(BUYER_ROLES),
   head: () => ({ meta: [{ title: "Compensar ELP — Eloop Token" }] }),
   component: CompensarPage,

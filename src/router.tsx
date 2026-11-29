@@ -1,10 +1,11 @@
 import { QueryClient } from "@tanstack/react-query";
-import { createRouter } from "@tanstack/react-router";
+import { createRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
 
-function DefaultErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function DefaultErrorComponent({ error, reset }: ErrorComponentProps) {
   if (typeof console !== "undefined") console.error(error);
-  const message = (error && (error.message || String(error))) || "Erro desconhecido";
+  const normalized = error instanceof Error ? error : new Error(String(error));
+  const message = normalized.message || "Erro desconhecido";
   return (
     <div
       className="min-h-screen px-5 py-10"
@@ -24,7 +25,7 @@ function DefaultErrorComponent({ error, reset }: { error: Error; reset: () => vo
         >
           {message}
         </pre>
-        {error?.stack ? (
+        {normalized.stack ? (
           <details className="mt-3">
             <summary className="cursor-pointer text-xs" style={{ color: "#9bb09b" }}>
               Ver stack trace
@@ -33,7 +34,7 @@ function DefaultErrorComponent({ error, reset }: { error: Error; reset: () => vo
               className="mt-2 max-h-80 overflow-auto whitespace-pre-wrap break-words rounded-xl border p-4 text-[11px]"
               style={{ background: "#0F1A0F", borderColor: "#1f2a1f", color: "#9bb09b" }}
             >
-              {error.stack}
+              {normalized.stack}
             </pre>
           </details>
         ) : null}

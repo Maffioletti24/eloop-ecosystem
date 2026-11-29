@@ -4,6 +4,7 @@ import { PageShell } from "@/components/PageShell";
 import { requireAuth } from "@/lib/require-auth";
 
 export const Route = createFileRoute("/esg")({
+  ssr: false,
   beforeLoad: requireAuth,
   head: () => ({ meta: [{ title: "Impacto ESG — Eloop Token" }] }),
   component: EsgPage,

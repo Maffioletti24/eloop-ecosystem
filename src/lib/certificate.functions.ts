@@ -20,11 +20,14 @@ export const generateCertificate = createServerFn({ method: "POST" })
     const { data: evento, error } = await supabase
       .from("disposal_events")
       .select(
-        "id, weight_kg, elp_amount, hash_sha256, polygon_tx_hash, created_at, alpha, beta, category_id, operator_id",
+        "id, weight_kg, elp_amount, hash_sha256, polygon_tx_hash, created_at, alpha, beta, category_id, operator_id, status",
       )
       .eq("id", data.eventId)
       .single();
     if (error || !evento) throw new Error("Evento não encontrado");
+    if (evento.status !== "aprovado") {
+      throw new Error("Somente eventos aprovados podem gerar certificado");
+    }
 
     const { data: operador } = await supabase
       .from("operators")
@@ -72,10 +75,10 @@ export const generateCertificate = createServerFn({ method: "POST" })
       ["Tipo:", operador?.tipo ?? "—"],
       ["Data do descarte:", new Date(evento.created_at).toLocaleString("pt-BR")],
       ["Categoria REEE:", categoria?.nome ?? "—"],
-      ["Fator γ:", String(categoria?.gamma_factor ?? "—")],
+      ["Fator gamma:", String(categoria?.gamma_factor ?? "—")],
       ["Peso certificado:", `${Number(evento.weight_kg).toFixed(3)} kg`],
-      ["α (taxa):", String(evento.alpha)],
-      ["β (score operador):", String(evento.beta)],
+      ["alpha (taxa):", String(evento.alpha)],
+      ["beta (score operador):", String(evento.beta)],
       ["ELP emitido:", `${Number(evento.elp_amount ?? 0).toFixed(2)} ELP`],
     ];
 
@@ -92,9 +95,12 @@ export const generateCertificate = createServerFn({ method: "POST" })
       x: 40, y: y - 90, width: 515, height: 100,
       borderColor: green, borderWidth: 1, color: rgb(0.96, 0.99, 0.96),
     });
-    page.drawText("PROVA DE EXISTÊNCIA — POLYGON MAINNET", {
-      x: 50, y: y - 10, size: 9, font: bold, color: green,
-    });
+    page.drawText(
+      evento.polygon_tx_hash
+        ? "PROVA DE EXISTÊNCIA — POLYGON MAINNET"
+        : "PROVA DE INTEGRIDADE — SHA-256 (SEM ANCORAGEM POLYGON)",
+      { x: 50, y: y - 10, size: 9, font: bold, color: green },
+    );
     page.drawText("Hash SHA-256:", { x: 50, y: y - 30, size: 9, font: bold, color: ink });
     page.drawText(evento.hash_sha256 ?? "—", { x: 50, y: y - 44, size: 7, font, color: ink });
     page.drawText("TX Polygon:", { x: 50, y: y - 62, size: 9, font: bold, color: ink });
@@ -104,9 +110,12 @@ export const generateCertificate = createServerFn({ method: "POST" })
     page.drawText("Certificado emitido eletronicamente — válido sem assinatura física.", {
       x: 40, y: 60, size: 8, font, color: dim,
     });
-    page.drawText(`Verifique em polygonscan.com/tx/${(evento.polygon_tx_hash ?? "").slice(0, 20)}…`, {
-      x: 40, y: 48, size: 8, font, color: dim,
-    });
+    page.drawText(
+      evento.polygon_tx_hash
+        ? `Verifique em polygonscan.com/tx/${evento.polygon_tx_hash.slice(0, 20)}…`
+        : "Documento interno sem comprovação de ancoragem na Polygon.",
+      { x: 40, y: 48, size: 8, font, color: dim },
+    );
 
     const pdfBytes = await pdfDoc.save();
 

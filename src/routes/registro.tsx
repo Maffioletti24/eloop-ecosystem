@@ -11,6 +11,7 @@ import { formatELP } from "@/lib/elp";
 import { Camera, Check, Loader2, QrCode as QrIcon, Sparkles } from "lucide-react";
 
 export const Route = createFileRoute("/registro")({
+  ssr: false,
   beforeLoad: () => requireRole(DISPOSAL_ROLES),
   head: () => ({ meta: [{ title: "Registrar Descarte — Eloop Token" }] }),
   component: RegistroPage,
@@ -116,6 +117,7 @@ function RegistroPage() {
   const [weight, setWeight] = useState("");
   const [photoBase64, setPhotoBase64] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+  const bootstrapRef = useRef(false);
 
   // Step 4
   const [hashHex, setHashHex] = useState("");
@@ -127,8 +129,10 @@ function RegistroPage() {
     txHash: string | null;
   } | null>(null);
 
-  // bootstrap: generate qr + load categories
+  // bootstrap: generate qr + load categories once, preserving the confirmed QR.
   useEffect(() => {
+    if (bootstrapRef.current) return;
+    bootstrapRef.current = true;
     (async () => {
       const { data: auth } = await supabase.auth.getUser();
       if (!auth.user) return;

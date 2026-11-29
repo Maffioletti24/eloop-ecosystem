@@ -12,6 +12,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/conformidade")({
+  ssr: false,
   beforeLoad: requireAuth,
   head: () => ({ meta: [{ title: "Conformidade & SINIR — Eloop Token" }] }),
   component: ConformidadePage,

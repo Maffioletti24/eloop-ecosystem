@@ -9,6 +9,7 @@ import { formatELP } from "@/lib/elp";
 import { Loader2, Package, PlusCircle, QrCode, ExternalLink, ImageIcon } from "lucide-react";
 
 export const Route = createFileRoute("/lotes")({
+  ssr: false,
   beforeLoad: () => requireRole(DISPOSAL_ROLES),
   head: () => ({ meta: [{ title: "Gestão de Lotes — Eloop Token" }] }),
   component: LotesPage,
