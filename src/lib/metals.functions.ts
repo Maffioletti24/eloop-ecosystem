@@ -142,7 +142,7 @@ export const listSavedEstimates = createServerFn({ method: "GET" })
         equipment: r.equipment, categoryName: e.categoryName, identificationConfidence: r.identification_confidence,
         compositionConfidence: r.composition_confidence, model: r.model, sourceSha256: r.source_sha256,
         sourceVersion: r.source_version, sourceTitle: e.source.title, sourceUrl: e.source.url, license: e.source.license,
-        weightKg: e.input.weightKg, metals: e.metals.slice(0, 6), generatedAt: r.generated_at, savedAt: r.created_at,
+        weightKg: e.input.weightKg, metals: e.metals, generatedAt: r.generated_at, savedAt: r.created_at,
       };
     });
   });
