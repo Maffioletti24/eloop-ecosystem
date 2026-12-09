@@ -19,12 +19,13 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { AlertCircle, Flame } from "lucide-react";
 import type { AppRole } from "@/lib/require-role";
+import { pageMeta } from "@/lib/page-meta";
 
 export const Route = createFileRoute("/dashboard")({
   ssr: false,
   beforeLoad: requireAuth,
   head: () => ({
-    meta: [{ title: "Dashboard ELP — Eloop Token" }],
+    meta: pageMeta("Dashboard ELP — Eloop Token", "Acompanhe sua operação, eventos e indicadores de rastreabilidade de resíduos eletrônicos no Eloop Token."),
   }),
   component: DashboardPage,
 });

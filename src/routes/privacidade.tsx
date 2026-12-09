@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { EloopLogo } from "@/components/EloopLogo";
+import { pageMeta } from "@/lib/page-meta";
 
 export const Route = createFileRoute("/privacidade")({
   head: () => ({
     meta: [
-      { title: "Política de Privacidade — Eloop Token" },
+      ...pageMeta("Política de Privacidade — Eloop Token", "Tratamento de dados pessoais e direitos de privacidade na plataforma Eloop Token."),
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),

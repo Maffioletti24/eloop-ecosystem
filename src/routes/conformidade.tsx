@@ -10,11 +10,12 @@ import { generateCertificate } from "@/lib/certificate.functions";
 import { formatKg, formatELP, estimarCO2e } from "@/lib/elp";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "sonner";
+import { pageMeta } from "@/lib/page-meta";
 
 export const Route = createFileRoute("/conformidade")({
   ssr: false,
   beforeLoad: requireAuth,
-  head: () => ({ meta: [{ title: "Conformidade & SINIR — Eloop Token" }] }),
+  head: () => ({ meta: pageMeta("Conformidade & SINIR — Eloop Token", "Consulte evidências, certificados internos e exportações de relatórios de resíduos no Eloop Token.") }),
   component: ConformidadePage,
 });
 

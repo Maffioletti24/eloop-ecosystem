@@ -8,13 +8,14 @@ import { Label } from "@/components/ui/label";
 import { Loader2 } from "lucide-react";
 import { EloopLogo } from "@/components/EloopLogo";
 import { toast } from "sonner";
+import { pageMeta } from "@/lib/page-meta";
 
 export const Route = createFileRoute("/login")({
   beforeLoad: async () => {
     const { data } = await supabase.auth.getUser();
     if (data.user) throw redirect({ to: "/dashboard" });
   },
-  head: () => ({ meta: [{ title: "Entrar — Eloop Token" }] }),
+  head: () => ({ meta: pageMeta("Entrar — Eloop Token", "Entre na sua conta Eloop Token para acessar a operação de resíduos eletrônicos.") }),
   component: LoginPage,
 });
 

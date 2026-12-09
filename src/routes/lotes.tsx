@@ -6,12 +6,13 @@ import { AuditExpander } from "@/components/AuditExpander";
 import { requireRole, DISPOSAL_ROLES } from "@/lib/require-role";
 import { listBatches } from "@/lib/events.functions";
 import { formatELP } from "@/lib/elp";
+import { pageMeta } from "@/lib/page-meta";
 import { Loader2, Package, PlusCircle, QrCode, ExternalLink, ImageIcon } from "lucide-react";
 
 export const Route = createFileRoute("/lotes")({
   ssr: false,
   beforeLoad: () => requireRole(DISPOSAL_ROLES),
-  head: () => ({ meta: [{ title: "Gestão de Lotes — Eloop Token" }] }),
+  head: () => ({ meta: pageMeta("Gestão de Lotes — Eloop Token", "Consulte lotes de resíduos eletrônicos, evidências e trilhas de auditoria no Eloop Token.") }),
   component: LotesPage,
 });
 

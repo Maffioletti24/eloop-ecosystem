@@ -18,6 +18,7 @@ import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as EsgRouteImport } from './routes/esg'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as LotesRouteImport } from './routes/lotes'
+import { Route as MetaisRouteImport } from './routes/metais'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as RegistroRouteImport } from './routes/registro'
 import { Route as TermosRouteImport } from './routes/termos'
@@ -69,6 +70,11 @@ const LotesRoute = LotesRouteImport.update({
   path: '/lotes',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MetaisRoute = MetaisRouteImport.update({
+  id: '/metais',
+  path: '/metais',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacidadeRoute = PrivacidadeRouteImport.update({
   id: '/privacidade',
   path: '/privacidade',
@@ -106,6 +112,7 @@ export interface FileRoutesByFullPath {
   '/esg': typeof EsgRoute
   '/login': typeof LoginRoute
   '/lotes': typeof LotesRoute
+  '/metais': typeof MetaisRoute
   '/privacidade': typeof PrivacidadeRoute
   '/registro': typeof RegistroRoute
   '/termos': typeof TermosRoute
@@ -122,6 +129,7 @@ export interface FileRoutesByTo {
   '/esg': typeof EsgRoute
   '/login': typeof LoginRoute
   '/lotes': typeof LotesRoute
+  '/metais': typeof MetaisRoute
   '/privacidade': typeof PrivacidadeRoute
   '/registro': typeof RegistroRoute
   '/termos': typeof TermosRoute
@@ -139,6 +147,7 @@ export interface FileRoutesById {
   '/esg': typeof EsgRoute
   '/login': typeof LoginRoute
   '/lotes': typeof LotesRoute
+  '/metais': typeof MetaisRoute
   '/privacidade': typeof PrivacidadeRoute
   '/registro': typeof RegistroRoute
   '/termos': typeof TermosRoute
@@ -157,6 +166,7 @@ export interface FileRouteTypes {
     | '/esg'
     | '/login'
     | '/lotes'
+    | '/metais'
     | '/privacidade'
     | '/registro'
     | '/termos'
@@ -173,6 +183,7 @@ export interface FileRouteTypes {
     | '/esg'
     | '/login'
     | '/lotes'
+    | '/metais'
     | '/privacidade'
     | '/registro'
     | '/termos'
@@ -189,6 +200,7 @@ export interface FileRouteTypes {
     | '/esg'
     | '/login'
     | '/lotes'
+    | '/metais'
     | '/privacidade'
     | '/registro'
     | '/termos'
@@ -206,6 +218,7 @@ export interface RootRouteChildren {
   EsgRoute: typeof EsgRoute
   LoginRoute: typeof LoginRoute
   LotesRoute: typeof LotesRoute
+  MetaisRoute: typeof MetaisRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
   RegistroRoute: typeof RegistroRoute
   TermosRoute: typeof TermosRoute
@@ -278,6 +291,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LotesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/metais': {
+      id: '/metais'
+      path: '/metais'
+      fullPath: '/metais'
+      preLoaderRoute: typeof MetaisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacidade': {
       id: '/privacidade'
       path: '/privacidade'
@@ -326,6 +346,7 @@ const rootRouteChildren: RootRouteChildren = {
   EsgRoute: EsgRoute,
   LoginRoute: LoginRoute,
   LotesRoute: LotesRoute,
+  MetaisRoute: MetaisRoute,
   PrivacidadeRoute: PrivacidadeRoute,
   RegistroRoute: RegistroRoute,
   TermosRoute: TermosRoute,

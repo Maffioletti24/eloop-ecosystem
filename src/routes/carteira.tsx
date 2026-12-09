@@ -6,11 +6,12 @@ import { requireRole, WALLET_ROLES } from "@/lib/require-role";
 import { supabase } from "@/integrations/supabase/client";
 import { formatELP, formatKg } from "@/lib/elp";
 import { Skeleton } from "@/components/ui/skeleton";
+import { pageMeta } from "@/lib/page-meta";
 
 export const Route = createFileRoute("/carteira")({
   ssr: false,
   beforeLoad: () => requireRole(WALLET_ROLES),
-  head: () => ({ meta: [{ title: "Carteira ELP — Eloop Token" }] }),
+  head: () => ({ meta: pageMeta("Carteira ELP — Eloop Token", "Consulte saldo, recibos e movimentações de ELP na sua carteira Eloop Token.") }),
   component: CarteiraPage,
 });
 

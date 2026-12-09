@@ -11,11 +11,12 @@ import { requireRole, BUYER_ROLES } from "@/lib/require-role";
 import { burnElpForCompensation, listCompensations } from "@/lib/compensar.functions";
 import { formatELP } from "@/lib/elp";
 import { toast } from "sonner";
+import { pageMeta } from "@/lib/page-meta";
 
 export const Route = createFileRoute("/compensar")({
   ssr: false,
   beforeLoad: () => requireRole(BUYER_ROLES),
-  head: () => ({ meta: [{ title: "Compensar ELP — Eloop Token" }] }),
+  head: () => ({ meta: pageMeta("Compensar ELP — Eloop Token", "Registre compensações com ELP e consulte suas operações no Eloop Token.") }),
   component: CompensarPage,
 });
 

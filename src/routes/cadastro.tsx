@@ -78,12 +78,14 @@ const PERFIS: Record<Perfil, PerfilConfig> = {
   },
 };
 
+import { pageMeta } from "@/lib/page-meta";
+
 export const Route = createFileRoute("/cadastro")({
   beforeLoad: async () => {
     const { data } = await supabase.auth.getUser();
     if (data.user) throw redirect({ to: "/dashboard" });
   },
-  head: () => ({ meta: [{ title: "Cadastro — Eloop Token" }] }),
+  head: () => ({ meta: pageMeta("Cadastro — Eloop Token", "Crie seu perfil de participação na operação de rastreabilidade de resíduos eletrônicos Eloop Token.") }),
   component: CadastroPage,
 });
 

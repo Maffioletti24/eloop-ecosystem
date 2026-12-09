@@ -12,11 +12,12 @@ import {
 import { formatELP, formatKg } from "@/lib/elp";
 import { toast } from "sonner";
 import { Skeleton } from "@/components/ui/skeleton";
+import { pageMeta } from "@/lib/page-meta";
 
 export const Route = createFileRoute("/validador")({
   ssr: false,
   beforeLoad: requireAuth,
-  head: () => ({ meta: [{ title: "Painel do Validador — Eloop Token" }] }),
+  head: () => ({ meta: pageMeta("Painel do Validador — Eloop Token", "Revise evidências e decisões de validação de eventos de descarte no Eloop Token.") }),
   component: ValidadorPage,
 });
 

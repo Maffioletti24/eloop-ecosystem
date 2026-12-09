@@ -1,3 +1,9 @@
+# Estimativa de metais por equipamento
+
+- [x] Integrar AI Gateway com identificação por rótulo, descrição ou modelo e fontes científicas rastreáveis.
+- [x] Exibir quantitativos prováveis, confiança e limitações sem alterar ELP, certificados ou descarte.
+- [x] Validar regras e executar uma estimativa real pela interface autenticada.
+
 # Teste E2E do fluxo Eloop
 
 - [x] Criar teste Playwright isolado, sem Polygon mainnet, com operador, validador e segundo operador exclusivos.

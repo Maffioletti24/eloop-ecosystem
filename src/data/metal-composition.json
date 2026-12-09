@@ -1,0 +1,578 @@
+{
+  "sourceId": "futuram-weee-14.2",
+  "title": "FutuRaM — Composition — Consolidated Data — WEEE",
+  "authors": "Schubert, Forti, Hu et al. (UNITAR, UNU, TU Berlin)",
+  "url": "https://doi.org/10.5281/zenodo.17789750",
+  "fileUrl": "https://zenodo.org/api/records/17789750/files/consolidated%20composition%20v14.2.csv/content",
+  "methodologyUrl": "https://doi.org/10.5281/zenodo.20392742",
+  "categoryKeyUrl": "https://doi.org/10.5281/zenodo.23263855",
+  "license": "CC BY 4.0",
+  "publishedAt": "2025-12-02",
+  "version": "14.2",
+  "scenario": "BAU",
+  "referenceYear": 2023,
+  "stockFlow": "WEEE_generatedDedicated",
+  "sha256": "42a04bfdc1697068179ffb686645d72072ac0c2f9c81c648a4c5f7eb5dfb4d9e",
+  "method": "Somar Value das linhas e-m por Layer 1 e Layer 4; valores absolutos em ppm do produto (balanço total = 1.000.000 ppm por categoria). g/kg = ppm / 1000.",
+  "categories": {
+    "WEEE_Cat1": [
+      {
+        "symbol": "Fe",
+        "name": "Ferro",
+        "ppm": 439617.51337731
+      },
+      {
+        "symbol": "Cu",
+        "name": "Cobre",
+        "ppm": 40765.88508561
+      },
+      {
+        "symbol": "Al",
+        "name": "Alumínio",
+        "ppm": 39976.90979215
+      },
+      {
+        "symbol": "Ni",
+        "name": "Níquel",
+        "ppm": 19943.24171239
+      },
+      {
+        "symbol": "Mg",
+        "name": "Magnésio",
+        "ppm": 994.1246205
+      },
+      {
+        "symbol": "Sn",
+        "name": "Estanho",
+        "ppm": 157.47029646
+      },
+      {
+        "symbol": "W",
+        "name": "Tungstênio",
+        "ppm": 46.66448561
+      },
+      {
+        "symbol": "Co",
+        "name": "Cobalto",
+        "ppm": 7.97845435
+      },
+      {
+        "symbol": "Nd",
+        "name": "Neodímio",
+        "ppm": 0.18387184
+      },
+      {
+        "symbol": "Ag",
+        "name": "Prata",
+        "ppm": 0.10067808
+      },
+      {
+        "symbol": "Au",
+        "name": "Ouro",
+        "ppm": 0.04983569
+      },
+      {
+        "symbol": "Pr",
+        "name": "Praseodímio",
+        "ppm": 0.0318302
+      },
+      {
+        "symbol": "Ta",
+        "name": "Tântalo",
+        "ppm": 0.01625586
+      },
+      {
+        "symbol": "In",
+        "name": "Índio",
+        "ppm": 0.01443303
+      },
+      {
+        "symbol": "Pd",
+        "name": "Paládio",
+        "ppm": 0.00185325
+      },
+      {
+        "symbol": "Dy",
+        "name": "Disprósio",
+        "ppm": 0.00140611
+      }
+    ],
+    "WEEE_Cat2": [
+      {
+        "symbol": "Fe",
+        "name": "Ferro",
+        "ppm": 240820.73165749
+      },
+      {
+        "symbol": "Al",
+        "name": "Alumínio",
+        "ppm": 47785.00968448
+      },
+      {
+        "symbol": "Cu",
+        "name": "Cobre",
+        "ppm": 27720.1732779
+      },
+      {
+        "symbol": "Mg",
+        "name": "Magnésio",
+        "ppm": 5214.76796271
+      },
+      {
+        "symbol": "Ni",
+        "name": "Níquel",
+        "ppm": 2080.95387223
+      },
+      {
+        "symbol": "Sn",
+        "name": "Estanho",
+        "ppm": 1160.39863745
+      },
+      {
+        "symbol": "Nd",
+        "name": "Neodímio",
+        "ppm": 389.53722942
+      },
+      {
+        "symbol": "Ag",
+        "name": "Prata",
+        "ppm": 103.17096578
+      },
+      {
+        "symbol": "Co",
+        "name": "Cobalto",
+        "ppm": 37.60425879
+      },
+      {
+        "symbol": "Ta",
+        "name": "Tântalo",
+        "ppm": 35.75124664
+      },
+      {
+        "symbol": "Au",
+        "name": "Ouro",
+        "ppm": 26.36158847
+      },
+      {
+        "symbol": "In",
+        "name": "Índio",
+        "ppm": 19.52955732
+      },
+      {
+        "symbol": "W",
+        "name": "Tungstênio",
+        "ppm": 13.42856042
+      },
+      {
+        "symbol": "Pd",
+        "name": "Paládio",
+        "ppm": 4.83858148
+      },
+      {
+        "symbol": "Pr",
+        "name": "Praseodímio",
+        "ppm": 1.89808875
+      },
+      {
+        "symbol": "Dy",
+        "name": "Disprósio",
+        "ppm": 0.59679611
+      }
+    ],
+    "WEEE_Cat3": [
+      {
+        "symbol": "Al",
+        "name": "Alumínio",
+        "ppm": 277307.9641268
+      },
+      {
+        "symbol": "Cu",
+        "name": "Cobre",
+        "ppm": 30567.750586
+      },
+      {
+        "symbol": "Fe",
+        "name": "Ferro",
+        "ppm": 23965.47813376
+      },
+      {
+        "symbol": "Co",
+        "name": "Cobalto",
+        "ppm": 17972.15355862
+      },
+      {
+        "symbol": "Ni",
+        "name": "Níquel",
+        "ppm": 13648.85772932
+      },
+      {
+        "symbol": "Mg",
+        "name": "Magnésio",
+        "ppm": 6767.42002195
+      },
+      {
+        "symbol": "W",
+        "name": "Tungstênio",
+        "ppm": 6305.34632902
+      },
+      {
+        "symbol": "Sn",
+        "name": "Estanho",
+        "ppm": 1436.2666253
+      },
+      {
+        "symbol": "Ag",
+        "name": "Prata",
+        "ppm": 13.80375517
+      },
+      {
+        "symbol": "Au",
+        "name": "Ouro",
+        "ppm": 12.80929151
+      },
+      {
+        "symbol": "In",
+        "name": "Índio",
+        "ppm": 5.35909627
+      },
+      {
+        "symbol": "Ta",
+        "name": "Tântalo",
+        "ppm": 4.4996353
+      },
+      {
+        "symbol": "Pd",
+        "name": "Paládio",
+        "ppm": 2.28983266
+      },
+      {
+        "symbol": "Nd",
+        "name": "Neodímio",
+        "ppm": 1.96709891
+      }
+    ],
+    "WEEE_Cat4a": [
+      {
+        "symbol": "Fe",
+        "name": "Ferro",
+        "ppm": 534173.39143828
+      },
+      {
+        "symbol": "Al",
+        "name": "Alumínio",
+        "ppm": 21595.20937994
+      },
+      {
+        "symbol": "Cu",
+        "name": "Cobre",
+        "ppm": 18199.31697758
+      },
+      {
+        "symbol": "Ni",
+        "name": "Níquel",
+        "ppm": 7880.27456935
+      },
+      {
+        "symbol": "Mg",
+        "name": "Magnésio",
+        "ppm": 566.70334242
+      },
+      {
+        "symbol": "Nd",
+        "name": "Neodímio",
+        "ppm": 203.04701318
+      },
+      {
+        "symbol": "Sn",
+        "name": "Estanho",
+        "ppm": 139.94872395
+      },
+      {
+        "symbol": "W",
+        "name": "Tungstênio",
+        "ppm": 104.11442723
+      },
+      {
+        "symbol": "Dy",
+        "name": "Disprósio",
+        "ppm": 13.28868008
+      },
+      {
+        "symbol": "Ag",
+        "name": "Prata",
+        "ppm": 1.86423875
+      },
+      {
+        "symbol": "Co",
+        "name": "Cobalto",
+        "ppm": 0.86801512
+      },
+      {
+        "symbol": "In",
+        "name": "Índio",
+        "ppm": 0.42904926
+      },
+      {
+        "symbol": "Au",
+        "name": "Ouro",
+        "ppm": 0.14123193
+      },
+      {
+        "symbol": "Ta",
+        "name": "Tântalo",
+        "ppm": 0.1164065
+      },
+      {
+        "symbol": "Pd",
+        "name": "Paládio",
+        "ppm": 0.01256962
+      },
+      {
+        "symbol": "Pr",
+        "name": "Praseodímio",
+        "ppm": 0.00337137
+      }
+    ],
+    "WEEE_Cat4b": [
+      {
+        "symbol": "Al",
+        "name": "Alumínio",
+        "ppm": 115309.08405309
+      },
+      {
+        "symbol": "Fe",
+        "name": "Ferro",
+        "ppm": 31224.75447868
+      },
+      {
+        "symbol": "Mg",
+        "name": "Magnésio",
+        "ppm": 11096.80682005
+      },
+      {
+        "symbol": "Cu",
+        "name": "Cobre",
+        "ppm": 4846.62807729
+      },
+      {
+        "symbol": "Sn",
+        "name": "Estanho",
+        "ppm": 21.17878027
+      },
+      {
+        "symbol": "Ag",
+        "name": "Prata",
+        "ppm": 12.09984518
+      },
+      {
+        "symbol": "Ni",
+        "name": "Níquel",
+        "ppm": 10.17594802
+      },
+      {
+        "symbol": "In",
+        "name": "Índio",
+        "ppm": 8.8105281
+      },
+      {
+        "symbol": "W",
+        "name": "Tungstênio",
+        "ppm": 0.60189002
+      },
+      {
+        "symbol": "Co",
+        "name": "Cobalto",
+        "ppm": 0.46447929
+      },
+      {
+        "symbol": "Au",
+        "name": "Ouro",
+        "ppm": 0.02178385
+      },
+      {
+        "symbol": "Ta",
+        "name": "Tântalo",
+        "ppm": 0.01791348
+      },
+      {
+        "symbol": "Nd",
+        "name": "Neodímio",
+        "ppm": 0.0145474
+      },
+      {
+        "symbol": "Pr",
+        "name": "Praseodímio",
+        "ppm": 0.00235072
+      },
+      {
+        "symbol": "Dy",
+        "name": "Disprósio",
+        "ppm": 0.00011336
+      }
+    ],
+    "WEEE_Cat5": [
+      {
+        "symbol": "Fe",
+        "name": "Ferro",
+        "ppm": 395545.1580178
+      },
+      {
+        "symbol": "Al",
+        "name": "Alumínio",
+        "ppm": 70193.31776267
+      },
+      {
+        "symbol": "Cu",
+        "name": "Cobre",
+        "ppm": 52334.26724151
+      },
+      {
+        "symbol": "Ni",
+        "name": "Níquel",
+        "ppm": 5088.83179797
+      },
+      {
+        "symbol": "Mg",
+        "name": "Magnésio",
+        "ppm": 1683.88301801
+      },
+      {
+        "symbol": "Sn",
+        "name": "Estanho",
+        "ppm": 1356.57590162
+      },
+      {
+        "symbol": "W",
+        "name": "Tungstênio",
+        "ppm": 667.79795736
+      },
+      {
+        "symbol": "Nd",
+        "name": "Neodímio",
+        "ppm": 95.76948405
+      },
+      {
+        "symbol": "Co",
+        "name": "Cobalto",
+        "ppm": 9.97887046
+      },
+      {
+        "symbol": "Ag",
+        "name": "Prata",
+        "ppm": 9.54984082
+      },
+      {
+        "symbol": "In",
+        "name": "Índio",
+        "ppm": 2.41251939
+      },
+      {
+        "symbol": "Ta",
+        "name": "Tântalo",
+        "ppm": 1.28991246
+      },
+      {
+        "symbol": "Au",
+        "name": "Ouro",
+        "ppm": 1.20010834
+      },
+      {
+        "symbol": "Pd",
+        "name": "Paládio",
+        "ppm": 0.32859482
+      },
+      {
+        "symbol": "Dy",
+        "name": "Disprósio",
+        "ppm": 0.24720852
+      },
+      {
+        "symbol": "Pr",
+        "name": "Praseodímio",
+        "ppm": 0.01131606
+      }
+    ],
+    "WEEE_Cat6": [
+      {
+        "symbol": "Fe",
+        "name": "Ferro",
+        "ppm": 329566.75848986
+      },
+      {
+        "symbol": "Cu",
+        "name": "Cobre",
+        "ppm": 31978.70657477
+      },
+      {
+        "symbol": "Al",
+        "name": "Alumínio",
+        "ppm": 20870.55922179
+      },
+      {
+        "symbol": "Ni",
+        "name": "Níquel",
+        "ppm": 3997.58578469
+      },
+      {
+        "symbol": "Sn",
+        "name": "Estanho",
+        "ppm": 1999.56242468
+      },
+      {
+        "symbol": "Mg",
+        "name": "Magnésio",
+        "ppm": 461.81794712
+      },
+      {
+        "symbol": "Nd",
+        "name": "Neodímio",
+        "ppm": 315.89875346
+      },
+      {
+        "symbol": "Co",
+        "name": "Cobalto",
+        "ppm": 314.74132788
+      },
+      {
+        "symbol": "Ag",
+        "name": "Prata",
+        "ppm": 93.04802259
+      },
+      {
+        "symbol": "Pr",
+        "name": "Praseodímio",
+        "ppm": 63.09880651
+      },
+      {
+        "symbol": "W",
+        "name": "Tungstênio",
+        "ppm": 40.59038973
+      },
+      {
+        "symbol": "Dy",
+        "name": "Disprósio",
+        "ppm": 32.39685754
+      },
+      {
+        "symbol": "Ta",
+        "name": "Tântalo",
+        "ppm": 24.56338932
+      },
+      {
+        "symbol": "Au",
+        "name": "Ouro",
+        "ppm": 23.79765327
+      },
+      {
+        "symbol": "In",
+        "name": "Índio",
+        "ppm": 5.40003548
+      },
+      {
+        "symbol": "Pd",
+        "name": "Paládio",
+        "ppm": 4.16494048
+      }
+    ]
+  }
+}

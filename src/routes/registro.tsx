@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import QRCode from "qrcode";
 import { PageShell } from "@/components/PageShell";
@@ -9,11 +9,13 @@ import { createDisposalEvent, getCategories } from "@/lib/events.functions";
 import { generateQrCode, sha256Hex, buildEventPayload } from "@/lib/hash";
 import { formatELP } from "@/lib/elp";
 import { Camera, Check, Loader2, QrCode as QrIcon, Sparkles } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { pageMeta } from "@/lib/page-meta";
 
 export const Route = createFileRoute("/registro")({
   ssr: false,
   beforeLoad: () => requireRole(DISPOSAL_ROLES),
-  head: () => ({ meta: [{ title: "Registrar Descarte — Eloop Token" }] }),
+  head: () => ({ meta: pageMeta("Registrar Descarte — Eloop Token", "Registro de lotes de resíduos eletrônicos com peso, foto e hash de integridade no Eloop Token.") }),
   component: RegistroPage,
 });
 
@@ -211,6 +213,9 @@ function RegistroPage() {
 
   return (
     <PageShell title="Registrar Descarte">
+      <Button asChild variant="outline" className="mb-4 w-full">
+        <Link to="/metais"><Sparkles className="h-4 w-4" /> Estimar metais do equipamento</Link>
+      </Button>
       <StepBar current={step} />
 
       {error ? (

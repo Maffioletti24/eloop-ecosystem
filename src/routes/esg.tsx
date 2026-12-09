@@ -2,11 +2,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/PageShell";
 import { requireAuth } from "@/lib/require-auth";
+import { pageMeta } from "@/lib/page-meta";
 
 export const Route = createFileRoute("/esg")({
   ssr: false,
   beforeLoad: requireAuth,
-  head: () => ({ meta: [{ title: "Impacto ESG — Eloop Token" }] }),
+  head: () => ({ meta: pageMeta("Impacto ESG — Eloop Token", "Indicadores ambientais e sociais relacionados à rastreabilidade de resíduos no Eloop Token.") }),
   component: EsgPage,
 });
 
