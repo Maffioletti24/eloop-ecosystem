@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { buildMetalEstimate, classificationSchema, equipmentCategories, equipmentInputSchema } from "@/lib/metals";
 
@@ -67,4 +68,61 @@ Categorias: ${JSON.stringify(equipmentCategories)}`,
       console.error("Equipment estimate invalid result", error instanceof Error ? error.name : "unknown");
       return { ok: false as const, error: "A resposta não passou pela validação. Nenhum quantitativo foi apresentado; revise os dados antes de solicitar outra análise." };
     }
+  });
+const saveInputSchema = z.object({
+  input: z.object({ label: z.string(), description: z.string(), model: z.string(), weightKg: z.number().nullable() }),
+  classification: classificationSchema,
+  generatedAt: z.string().datetime(),
+  target: z.object({ kind: z.enum(["batch", "event"]), id: z.string().uuid() }),
+});
+
+async function ownOperatorId(supabase: any, userId: string) {
+  const { data, error } = await supabase.from("operators").select("id").eq("user_id", userId).maybeSingle();
+  if (error || !data) throw new Error("É necessário um cadastro de operador.");
+  return data.id as string;
+}
+
+export const listEstimateTargets = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const operatorId = await ownOperatorId(context.supabase, context.userId);
+    const [batches, events] = await Promise.all([
+      context.supabase.from("batches").select("id, qr_code, status, created_at").eq("operator_id", operatorId).order("created_at", { ascending: false }).limit(30),
+      context.supabase.from("disposal_events").select("id, weight_kg, status, created_at").eq("operator_id", operatorId).order("created_at", { ascending: false }).limit(30),
+    ]);
+    return {
+      batches: (batches.data ?? []).map((b) => ({ id: b.id, label: `Lote ${b.qr_code.slice(0, 12)} · ${b.status} · ${new Date(b.created_at).toLocaleDateString("pt-BR")}` })),
+      events: (events.data ?? []).map((e) => ({ id: e.id, label: `Registro ${e.id.slice(0, 8)} · ${e.weight_kg} kg · ${e.status} · ${new Date(e.created_at).toLocaleDateString("pt-BR")}` })),
+    };
+  });
+
+export const saveMetalEstimate = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => saveInputSchema.parse(input))
+  .handler(async ({ data, context }) => {
+    const operatorId = await ownOperatorId(context.supabase, context.userId);
+    const input = equipmentInputSchema.parse(data.input);
+    // Quantities and sources are rebuilt server-side from the versioned snapshot, never trusted from the browser.
+    const rebuilt = { ...buildMetalEstimate(input, data.classification), generatedAt: data.generatedAt };
+    const { data: row, error } = await context.supabase.from("equipment_metal_estimates").insert({
+      operator_id: operatorId,
+      batch_id: data.target.kind === "batch" ? data.target.id : null,
+      event_id: data.target.kind === "event" ? data.target.id : null,
+      saved_by: context.userId,
+      equipment: rebuilt.classification.equipment,
+      category: rebuilt.classification.category,
+      identification_confidence: rebuilt.classification.identificationConfidence,
+      composition_confidence: rebuilt.compositionConfidence,
+      model: rebuilt.model,
+      source_id: rebuilt.source.sourceId,
+      source_sha256: rebuilt.source.sha256,
+      source_version: rebuilt.source.version,
+      estimate: rebuilt as never,
+      generated_at: data.generatedAt,
+    }).select("id, created_at").single();
+    if (error) {
+      console.error("Save metal estimate failed", error.code);
+      return { ok: false as const, error: "Não foi possível salvar. Confira se o lote ou registro pertence ao seu cadastro." };
+    }
+    return { ok: true as const, id: row.id, savedAt: row.created_at };
   });

@@ -24,6 +24,7 @@ export type Database = {
           status: Database["public"]["Enums"]["batch_status"]
           validator_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           expires_at?: string
@@ -68,6 +69,7 @@ export type Database = {
           nome: string
           risk_level: Database["public"]["Enums"]["risk_level"]
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           descricao?: string | null
@@ -96,6 +98,7 @@ export type Database = {
           pdf_url: string | null
           tipo: Database["public"]["Enums"]["certificate_type"]
         }
+        ComputedFields: never
         Insert: {
           assinado_at?: string | null
           created_at?: string
@@ -135,6 +138,7 @@ export type Database = {
           pdf_url: string | null
           polygon_tx_hash: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           elp_burned: number
@@ -183,6 +187,7 @@ export type Database = {
           validator_id: string | null
           weight_kg: number
         }
+        ComputedFields: never
         Insert: {
           alpha?: number
           batch_id?: string | null
@@ -266,6 +271,7 @@ export type Database = {
           signed_by_user_id: string
           weight_kg: number
         }
+        ComputedFields: never
         Insert: {
           algorithm?: string
           alpha: number
@@ -313,6 +319,7 @@ export type Database = {
           status: string
           template_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -345,6 +352,7 @@ export type Database = {
           transactional_email_ttl_minutes: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auth_email_ttl_minutes?: number
           batch_size?: number
@@ -373,6 +381,7 @@ export type Database = {
           token: string
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -389,6 +398,86 @@ export type Database = {
         }
         Relationships: []
       }
+      equipment_metal_estimates: {
+        Row: {
+          batch_id: string | null
+          category: string | null
+          composition_confidence: string
+          created_at: string
+          equipment: string
+          estimate: NonNullable<Json>
+          event_id: string | null
+          generated_at: string
+          id: string
+          identification_confidence: string
+          model: string
+          operator_id: string
+          saved_by: string
+          source_id: string
+          source_sha256: string
+          source_version: string
+        }
+        ComputedFields: never
+        Insert: {
+          batch_id?: string | null
+          category?: string | null
+          composition_confidence: string
+          created_at?: string
+          equipment: string
+          estimate: NonNullable<Json>
+          event_id?: string | null
+          generated_at: string
+          id?: string
+          identification_confidence: string
+          model: string
+          operator_id: string
+          saved_by: string
+          source_id: string
+          source_sha256: string
+          source_version: string
+        }
+        Update: {
+          batch_id?: string | null
+          category?: string | null
+          composition_confidence?: string
+          created_at?: string
+          equipment?: string
+          estimate?: NonNullable<Json>
+          event_id?: string | null
+          generated_at?: string
+          id?: string
+          identification_confidence?: string
+          model?: string
+          operator_id?: string
+          saved_by?: string
+          source_id?: string
+          source_sha256?: string
+          source_version?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "equipment_metal_estimates_batch_id_fkey"
+            columns: ["batch_id"]
+            isOneToOne: false
+            referencedRelation: "batches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "equipment_metal_estimates_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "disposal_events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "equipment_metal_estimates_operator_id_fkey"
+            columns: ["operator_id"]
+            isOneToOne: false
+            referencedRelation: "operators"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       kpis: {
         Row: {
           beta_score: number | null
@@ -400,6 +489,7 @@ export type Database = {
           uptime: number | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           beta_score?: number | null
           created_at?: string
@@ -436,6 +526,7 @@ export type Database = {
           user_id: string
           wallet_address: string | null
         }
+        ComputedFields: never
         Insert: {
           beta_score?: number
           cpf_cnpj?: string | null
@@ -477,6 +568,7 @@ export type Database = {
           total_eventos: number
           total_kg: number
         }
+        ComputedFields: never
         Insert: {
           csv_url?: string | null
           exported_at?: string
@@ -519,6 +611,7 @@ export type Database = {
           metadata: Json | null
           reason: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -542,6 +635,7 @@ export type Database = {
           total_emitido: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           hard_cap?: number
           id?: boolean
@@ -567,6 +661,7 @@ export type Database = {
           tipo: Database["public"]["Enums"]["validator_type"]
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           cnpj?: string | null
@@ -600,6 +695,7 @@ export type Database = {
           user_id: string
           wallet_address: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           custody?: string
@@ -628,14 +724,17 @@ export type Database = {
     }
     Functions: {
       current_user_role: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: Database["public"]["Enums"]["user_role"]
       }
       delete_email: {
         Args: { message_id: number; queue_name: string }
         Returns: boolean
       }
-      email_queue_dispatch: { Args: never; Returns: undefined }
+      email_queue_dispatch: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       enqueue_email: {
         Args: { payload: Json; queue_name: string }
         Returns: number

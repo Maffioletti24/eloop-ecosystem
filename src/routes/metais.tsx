@@ -1,14 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { Atom, Download, ExternalLink, Loader2, ShieldAlert, Sparkles } from "lucide-react";
+import { Atom, Download, ExternalLink, Loader2, Save, ShieldAlert, Sparkles } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { requireAuth } from "@/lib/require-auth";
 import { equipmentInputSchema, type MetalEstimate } from "@/lib/metals";
-import { estimateEquipmentMetals } from "@/lib/metals.functions";
+import { estimateEquipmentMetals, listEstimateTargets, saveMetalEstimate } from "@/lib/metals.functions";
 
 export const Route = createFileRoute("/metais")({
   ssr: false,
@@ -36,6 +36,26 @@ function MetalsPage() {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<MetalEstimate | null>(null);
+  const listTargets = useServerFn(listEstimateTargets);
+  const saveEstimate = useServerFn(saveMetalEstimate);
+  const [targets, setTargets] = useState<{ batches: { id: string; label: string }[]; events: { id: string; label: string }[] } | null>(null);
+  const [target, setTarget] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [saveMsg, setSaveMsg] = useState<{ ok: boolean; text: string } | null>(null);
+
+  useEffect(() => { listTargets().then(setTargets).catch(() => setTargets({ batches: [], events: [] })); }, [listTargets]);
+
+  async function save() {
+    if (!result || !target || saving) return;
+    const [kind, id] = target.split(":") as ["batch" | "event", string];
+    setSaving(true); setSaveMsg(null);
+    try {
+      const r = await saveEstimate({ data: { input: result.input, classification: result.classification, generatedAt: result.generatedAt, target: { kind, id } } });
+      setSaveMsg(r.ok ? { ok: true, text: `Estimativa salva para auditoria em ${new Date(r.savedAt).toLocaleString("pt-BR")}.` } : { ok: false, text: r.error });
+    } catch {
+      setSaveMsg({ ok: false, text: "Não foi possível salvar. Verifique sua sessão e tente novamente." });
+    } finally { setSaving(false); }
+  }
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -49,6 +69,7 @@ function MetalsPage() {
     setPending(true);
     setError(null);
     setResult(null);
+    setSaveMsg(null);
     try {
       const response = await estimateMetals({ data: parsed.data });
       if (response.ok) setResult(response.estimate);
@@ -129,6 +150,20 @@ function MetalsPage() {
           </table>
         </div>
       </>}
+      {result.supported && <div className="space-y-2 rounded-md border border-border p-3">
+        <label htmlFor="estimate-target" className="block text-sm font-semibold">Salvar no lote ou registro</label>
+        <p className="text-xs text-muted-foreground">Guarda a estimativa com fonte, confiança, modelo e data para auditoria. Não pode ser editada depois.</p>
+        <select id="estimate-target" value={target} onChange={(e) => { setTarget(e.target.value); setSaveMsg(null); }} className="h-11 w-full rounded-md border border-input bg-background px-3 text-sm">
+          <option value="">{targets === null ? "Carregando…" : "Escolha um lote ou registro"}</option>
+          {targets && targets.batches.length > 0 && <optgroup label="Lotes">{targets.batches.map((b) => <option key={b.id} value={`batch:${b.id}`}>{b.label}</option>)}</optgroup>}
+          {targets && targets.events.length > 0 && <optgroup label="Registros de descarte">{targets.events.map((e) => <option key={e.id} value={`event:${e.id}`}>{e.label}</option>)}</optgroup>}
+        </select>
+        <Button type="button" onClick={save} disabled={!target || saving || saveMsg?.ok === true} className="h-11 w-full">
+          {saving ? <Loader2 className="animate-spin motion-reduce:animate-none" /> : <Save />}
+          {saving ? "Salvando…" : saveMsg?.ok ? "Salva" : "Salvar estimativa"}
+        </Button>
+        {saveMsg && <p role="status" className={`text-xs ${saveMsg.ok ? "text-primary" : "text-destructive"}`}>{saveMsg.text}</p>}
+      </div>}
       {result.classification.assumptions.length > 0 && <div><h3 className="text-sm font-semibold">Premissas da identificação</h3>
         <ul className="mt-2 list-disc space-y-1 pl-4 text-xs leading-relaxed text-muted-foreground">{result.classification.assumptions.map((item, i) => <li key={i}>{item}</li>)}</ul></div>}
       <div className="border-t border-border pt-4"><h3 className="text-sm font-semibold">Fonte rastreável [1]</h3>
