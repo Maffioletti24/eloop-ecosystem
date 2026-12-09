@@ -126,3 +126,23 @@ export const saveMetalEstimate = createServerFn({ method: "POST" })
     }
     return { ok: true as const, id: row.id, savedAt: row.created_at };
   });
+
+export const listSavedEstimates = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const operatorId = await ownOperatorId(context.supabase, context.userId);
+    const { data, error } = await context.supabase.from("equipment_metal_estimates")
+      .select("id, batch_id, event_id, equipment, category, identification_confidence, composition_confidence, model, source_id, source_sha256, source_version, estimate, generated_at, created_at, batches(qr_code)")
+      .eq("operator_id", operatorId).order("created_at", { ascending: false }).limit(50);
+    if (error) { console.error("List saved estimates failed", error.code); return []; }
+    return data.map((r) => {
+      const e = r.estimate as unknown as { categoryName: string | null; input: { weightKg: number | null }; source: { title: string; url: string; license: string }; metals: { symbol: string; name: string; gramsPerKg: number; grams: number | null }[] };
+      return {
+        id: r.id, batchQr: (r.batches as { qr_code: string } | null)?.qr_code ?? null, eventId: r.event_id,
+        equipment: r.equipment, categoryName: e.categoryName, identificationConfidence: r.identification_confidence,
+        compositionConfidence: r.composition_confidence, model: r.model, sourceSha256: r.source_sha256,
+        sourceVersion: r.source_version, sourceTitle: e.source.title, sourceUrl: e.source.url, license: e.source.license,
+        weightKg: e.input.weightKg, metals: e.metals.slice(0, 6), generatedAt: r.generated_at, savedAt: r.created_at,
+      };
+    });
+  });
