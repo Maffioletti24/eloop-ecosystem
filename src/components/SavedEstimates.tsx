@@ -3,6 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { Atom, ExternalLink, FileDown, FileText, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { exportEstimatesCsv, exportEstimatesPdf } from "@/lib/estimate-export";
+import { MetalCharts } from "@/components/MetalCharts";
 import { listSavedEstimates } from "@/lib/metals.functions";
 
 type Row = Awaited<ReturnType<typeof listSavedEstimates>>[number];
@@ -21,6 +22,7 @@ export function SavedEstimates() {
       <Button type="button" variant="outline" size="sm" onClick={() => exportEstimatesPdf(rows)}><FileText />Exportar PDF</Button>
       <Button type="button" variant="outline" size="sm" onClick={() => exportEstimatesCsv(rows)}><FileDown />Exportar CSV</Button>
     </div>}
+    {rows && rows.length > 0 && <MetalCharts rows={rows} />}
     <p className="mt-2 text-xs text-muted-foreground">Registros de auditoria, sem edição. Estimativa por categoria, não análise laboratorial.</p>
     {rows === null ? <div className="flex justify-center py-6"><Loader2 className="h-5 w-5 animate-spin text-primary" /></div>
       : rows.length === 0 ? <p className="mt-4 text-sm text-muted-foreground">Nenhuma estimativa salva ainda.</p>
